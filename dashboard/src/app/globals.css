@@ -1,0 +1,79 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Tinted near-black ink on warm paper. OKLCH, no #000 / #fff. */
+    --paper:         oklch(0.985 0.005 75);
+    --paper-2:       oklch(0.970 0.006 75);
+    --rule:          oklch(0.870 0.010 75);
+    --rule-soft:     oklch(0.925 0.008 75);
+    --ink:           oklch(0.255 0.012 75);
+    --ink-2:         oklch(0.460 0.012 75);
+    --ink-faint:     oklch(0.620 0.010 75);
+
+    /* Categorical chart palette: three graphite tones */
+    --cat-cent:      oklch(0.380 0.025 245);
+    --cat-fed:       oklch(0.500 0.025 70);
+    --cat-dp:        oklch(0.550 0.140 50);
+
+    /* Single functional accent. Reserved for DP / privacy budget. */
+    --accent-dp:     oklch(0.550 0.140 50);
+    --accent-dp-2:   oklch(0.490 0.150 50);
+    --accent-dp-bg:  oklch(0.965 0.025 75);
+  }
+
+  html, body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-feature-settings: "ss01", "ss02";
+  }
+
+  body {
+    font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    font-weight: 400;
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  .font-display {
+    font-family: 'Instrument Serif', Georgia, serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  .font-mono, .num {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .roman {
+    font-family: 'Instrument Serif', Georgia, serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    color: var(--ink-faint);
+  }
+
+  hr.rule       { border: 0; border-top: 1px solid var(--rule);      margin: 0; }
+  hr.rule-soft  { border: 0; border-top: 1px solid var(--rule-soft); margin: 0; }
+
+  ::selection { background-color: var(--accent-dp-bg); color: var(--ink); }
+}
+
+@layer utilities {
+  .text-ink        { color: var(--ink); }
+  .text-ink-2      { color: var(--ink-2); }
+  .text-ink-faint  { color: var(--ink-faint); }
+  .text-accent-dp  { color: var(--accent-dp); }
+  .bg-paper        { background-color: var(--paper); }
+  .bg-paper-2      { background-color: var(--paper-2); }
+  .bg-accent-dp    { background-color: var(--accent-dp); }
+  .bg-accent-dp-bg { background-color: var(--accent-dp-bg); }
+  .border-rule     { border-color: var(--rule); }
+  .border-rule-soft{ border-color: var(--rule-soft); }
+}

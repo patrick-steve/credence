@@ -1,0 +1,89 @@
+{
+  "network": "anvil-local",
+  "chain_id": 31337,
+  "contract_address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "threshold": 600,
+  "written_at": "2026-06-05T20:02:04+00:00",
+  "entries": [
+    {
+      "address": "0xD9a382454E0A13042Cd0a6e9809BF8baA18b8feF",
+      "score": 850,
+      "score_fedavg": 850,
+      "allow": true,
+      "counterfactual_allow_fedavg": true,
+      "tx_hash": "0xb178427e204da223c0e01dc4e8f1b363b848d3b72698f21635fd61a2cc41743a"
+    },
+    {
+      "address": "0x47d0Ab0064Db8D08C3baD82c16Dc058a144c7b6c",
+      "score": 850,
+      "score_fedavg": 850,
+      "allow": true,
+      "counterfactual_allow_fedavg": true,
+      "tx_hash": "0xb178427e204da223c0e01dc4e8f1b363b848d3b72698f21635fd61a2cc41743a"
+    },
+    {
+      "address": "0x6707011F02aB86A5419dC36275FFceFb61aFF3a6",
+      "score": 850,
+      "score_fedavg": 850,
+      "allow": true,
+      "counterfactual_allow_fedavg": true,
+      "tx_hash": "0xb178427e204da223c0e01dc4e8f1b363b848d3b72698f21635fd61a2cc41743a"
+    },
+    {
+      "address": "0xd7b0b463e02294b8D886604F6C7cb8E312Ef885B",
+      "score": 850,
+      "score_fedavg": 850,
+      "allow": true,
+      "counterfactual_allow_fedavg": true,
+      "tx_hash": "0xb178427e204da223c0e01dc4e8f1b363b848d3b72698f21635fd61a2cc41743a"
+    },
+    {
+      "address": "0xac924152B8988156c26454E3433aB69f0C1560d5",
+      "score": 850,
+      "score_fedavg": 850,
+      "allow": true,
+      "counterfactual_allow_fedavg": true,
+      "tx_hash": "0xb178427e204da223c0e01dc4e8f1b363b848d3b72698f21635fd61a2cc41743a"
+    },
+    {
+      "address": "0x66c9513dcAe0140eaB569226dC73e5cBb43bc40d",
+      "score": 734,
+      "score_fedavg": 347,
+      "allow": true,
+      "counterfactual_allow_fedavg": false,
+      "tx_hash": "0xb178427e204da223c0e01dc4e8f1b363b848d3b72698f21635fd61a2cc41743a"
+    },
+    {
+      "address": "0x9167fF32f2179F94E64cE6AcE333c2F10C5dA21B",
+      "score": 748,
+      "score_fedavg": 346,
+      "allow": true,
+      "counterfactual_allow_fedavg": false,
+      "tx_hash": "0xb178427e204da223c0e01dc4e8f1b363b848d3b72698f21635fd61a2cc41743a"
+    },
+    {
+      "address": "0x82A1C3ed687079F4327F0C6cF29e59fE9af20475",
+      "score": 795,
+      "score_fedavg": 340,
+      "allow": true,
+      "counterfactual_allow_fedavg": false,
+      "tx_hash": "0xb178427e204da223c0e01dc4e8f1b363b848d3b72698f21635fd61a2cc41743a"
+    },
+    {
+      "address": "0xD5c1687F6B873ac9136A48BcBfb6ECEE2F1d21bA",
+      "score": 766,
+      "score_fedavg": 337,
+      "allow": true,
+      "counterfactual_allow_fedavg": false,
+      "tx_hash": "0xb178427e204da223c0e01dc4e8f1b363b848d3b72698f21635fd61a2cc41743a"
+    },
+    {
+      "address": "0xF8eDABF7dF031EdD15FBd3f55c2684f85ee362D2",
+      "score": 798,
+      "score_fedavg": 316,
+      "allow": true,
+      "counterfactual_allow_fedavg": false,
+      "tx_hash": "0xb178427e204da223c0e01dc4e8f1b363b848d3b72698f21635fd61a2cc41743a"
+    }
+  ]
+}

@@ -1,0 +1,672 @@
+{
+  "scenarios": [
+    {
+      "narrative": "Established borrower, modest ask, clean record \u2014 super-prime",
+      "application": {
+        "application_id": "APP-demo-001",
+        "requested_amount": 12000,
+        "requested_term_months": 36,
+        "revolving_utilization": 0.15,
+        "age": 47,
+        "num_late_30_59": 0,
+        "debt_ratio": 0.18,
+        "monthly_income": 9500,
+        "num_open_credit_lines": 6,
+        "num_late_90": 0,
+        "num_dependents": 1,
+        "eligibility_group": 0
+      },
+      "decision": {
+        "application_id": "APP-demo-001",
+        "decided_at": "2026-06-05T20:59:20.130352Z",
+        "outcome": "approve",
+        "model_score": 849,
+        "model_prob_default": 0.002276018960401416,
+        "model_version": "credence-dp-fedavg-v1",
+        "policy_rules_evaluated": [
+          {
+            "rule_id": "min_age",
+            "description": "Legal age of majority required for binding credit contract.",
+            "passed": true,
+            "value": 47.0,
+            "threshold": 18.0
+          },
+          {
+            "rule_id": "min_income",
+            "description": "Minimum monthly income to qualify for any unsecured credit product.",
+            "passed": true,
+            "value": 9500.0,
+            "threshold": 1500.0
+          },
+          {
+            "rule_id": "max_dti",
+            "description": "Maximum debt-to-income ratio (50%) per credit policy.",
+            "passed": true,
+            "value": 0.18,
+            "threshold": 0.5
+          },
+          {
+            "rule_id": "recent_severe_delinquency",
+            "description": "No more than two 90-day-plus delinquencies on file.",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 2.0
+          },
+          {
+            "rule_id": "loan_size_ceiling",
+            "description": "Requested principal may not exceed 24x monthly income.",
+            "passed": true,
+            "value": 12000.0,
+            "threshold": 228000.0
+          }
+        ],
+        "offer": {
+          "apr": 0.0699,
+          "monthly_payment": 370.47,
+          "total_repayment": 13336.93,
+          "pricing_tier": "super_prime"
+        },
+        "notice": null
+      },
+      "loan": {
+        "loan_id": "LN-0ed2f45311",
+        "application_id": "APP-demo-001",
+        "borrower_id": "B-001",
+        "principal": 12000.0,
+        "apr": 0.0699,
+        "term_months": 36,
+        "monthly_payment": 370.47,
+        "pricing_tier": "super_prime",
+        "state": "current",
+        "months_paid": 3,
+        "missed_payments_in_row": 0,
+        "balance_remaining": 11093.03,
+        "originated_at": "2026-06-05T20:59:20+00:00",
+        "history": [
+          {
+            "at": "2026-06-05T20:59:20+00:00",
+            "event": "on_time_payment",
+            "new_state": "current",
+            "balance_remaining": 11699.43
+          },
+          {
+            "at": "2026-06-05T20:59:20+00:00",
+            "event": "on_time_payment",
+            "new_state": "current",
+            "balance_remaining": 11397.11
+          },
+          {
+            "at": "2026-06-05T20:59:20+00:00",
+            "event": "on_time_payment",
+            "new_state": "current",
+            "balance_remaining": 11093.03
+          }
+        ]
+      }
+    },
+    {
+      "narrative": "Younger borrower, light credit file, manageable utilization \u2014 prime",
+      "application": {
+        "application_id": "APP-demo-002",
+        "requested_amount": 8500,
+        "requested_term_months": 36,
+        "revolving_utilization": 0.42,
+        "age": 31,
+        "num_late_30_59": 1,
+        "debt_ratio": 0.31,
+        "monthly_income": 5200,
+        "num_open_credit_lines": 4,
+        "num_late_90": 0,
+        "num_dependents": 0,
+        "eligibility_group": 1
+      },
+      "decision": {
+        "application_id": "APP-demo-002",
+        "decided_at": "2026-06-05T20:59:20.142274Z",
+        "outcome": "approve",
+        "model_score": 846,
+        "model_prob_default": 0.0064017982222139835,
+        "model_version": "credence-dp-fedavg-v1",
+        "policy_rules_evaluated": [
+          {
+            "rule_id": "min_age",
+            "description": "Legal age of majority required for binding credit contract.",
+            "passed": true,
+            "value": 31.0,
+            "threshold": 18.0
+          },
+          {
+            "rule_id": "min_income",
+            "description": "Minimum monthly income to qualify for any unsecured credit product.",
+            "passed": true,
+            "value": 5200.0,
+            "threshold": 1500.0
+          },
+          {
+            "rule_id": "max_dti",
+            "description": "Maximum debt-to-income ratio (50%) per credit policy.",
+            "passed": true,
+            "value": 0.31,
+            "threshold": 0.5
+          },
+          {
+            "rule_id": "recent_severe_delinquency",
+            "description": "No more than two 90-day-plus delinquencies on file.",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 2.0
+          },
+          {
+            "rule_id": "loan_size_ceiling",
+            "description": "Requested principal may not exceed 24x monthly income.",
+            "passed": true,
+            "value": 8500.0,
+            "threshold": 124800.0
+          }
+        ],
+        "offer": {
+          "apr": 0.0699,
+          "monthly_payment": 262.42,
+          "total_repayment": 9446.99,
+          "pricing_tier": "super_prime"
+        },
+        "notice": null
+      },
+      "loan": {
+        "loan_id": "LN-9ba4b0d14d",
+        "application_id": "APP-demo-002",
+        "borrower_id": "B-002",
+        "principal": 8500.0,
+        "apr": 0.0699,
+        "term_months": 36,
+        "monthly_payment": 262.42,
+        "pricing_tier": "super_prime",
+        "state": "current",
+        "months_paid": 2,
+        "missed_payments_in_row": 0,
+        "balance_remaining": 8072.94,
+        "originated_at": "2026-06-05T20:59:20+00:00",
+        "history": [
+          {
+            "at": "2026-06-05T20:59:20+00:00",
+            "event": "on_time_payment",
+            "new_state": "current",
+            "balance_remaining": 8287.09
+          },
+          {
+            "at": "2026-06-05T20:59:20+00:00",
+            "event": "on_time_payment",
+            "new_state": "current",
+            "balance_remaining": 8072.94
+          }
+        ]
+      }
+    },
+    {
+      "narrative": "Working borrower with one recent delinquency \u2014 near-prime",
+      "application": {
+        "application_id": "APP-demo-003",
+        "requested_amount": 20000,
+        "requested_term_months": 60,
+        "revolving_utilization": 0.78,
+        "age": 38,
+        "num_late_30_59": 2,
+        "debt_ratio": 0.42,
+        "monthly_income": 4800,
+        "num_open_credit_lines": 9,
+        "num_late_90": 0,
+        "num_dependents": 2,
+        "eligibility_group": 0
+      },
+      "decision": {
+        "application_id": "APP-demo-003",
+        "decided_at": "2026-06-05T20:59:20.153201Z",
+        "outcome": "approve",
+        "model_score": 845,
+        "model_prob_default": 0.009925194084644318,
+        "model_version": "credence-dp-fedavg-v1",
+        "policy_rules_evaluated": [
+          {
+            "rule_id": "min_age",
+            "description": "Legal age of majority required for binding credit contract.",
+            "passed": true,
+            "value": 38.0,
+            "threshold": 18.0
+          },
+          {
+            "rule_id": "min_income",
+            "description": "Minimum monthly income to qualify for any unsecured credit product.",
+            "passed": true,
+            "value": 4800.0,
+            "threshold": 1500.0
+          },
+          {
+            "rule_id": "max_dti",
+            "description": "Maximum debt-to-income ratio (50%) per credit policy.",
+            "passed": true,
+            "value": 0.42,
+            "threshold": 0.5
+          },
+          {
+            "rule_id": "recent_severe_delinquency",
+            "description": "No more than two 90-day-plus delinquencies on file.",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 2.0
+          },
+          {
+            "rule_id": "loan_size_ceiling",
+            "description": "Requested principal may not exceed 24x monthly income.",
+            "passed": true,
+            "value": 20000.0,
+            "threshold": 115200.0
+          }
+        ],
+        "offer": {
+          "apr": 0.0699,
+          "monthly_payment": 395.93,
+          "total_repayment": 23755.78,
+          "pricing_tier": "super_prime"
+        },
+        "notice": null
+      },
+      "loan": {
+        "loan_id": "LN-17b114e4a2",
+        "application_id": "APP-demo-003",
+        "borrower_id": "B-003",
+        "principal": 20000.0,
+        "apr": 0.0699,
+        "term_months": 60,
+        "monthly_payment": 395.93,
+        "pricing_tier": "super_prime",
+        "state": "30dpd",
+        "months_paid": 1,
+        "missed_payments_in_row": 1,
+        "balance_remaining": 19720.57,
+        "originated_at": "2026-06-05T20:59:20+00:00",
+        "history": [
+          {
+            "at": "2026-06-05T20:59:20+00:00",
+            "event": "on_time_payment",
+            "new_state": "current",
+            "balance_remaining": 19720.57
+          },
+          {
+            "at": "2026-06-05T20:59:20+00:00",
+            "event": "missed_payment",
+            "new_state": "30dpd",
+            "balance_remaining": 19720.57
+          }
+        ]
+      }
+    },
+    {
+      "narrative": "High utilization, low income \u2014 subprime tier if approved",
+      "application": {
+        "application_id": "APP-demo-004",
+        "requested_amount": 6000,
+        "requested_term_months": 24,
+        "revolving_utilization": 1.1,
+        "age": 26,
+        "num_late_30_59": 3,
+        "debt_ratio": 0.49,
+        "monthly_income": 2200,
+        "num_open_credit_lines": 5,
+        "num_late_90": 1,
+        "num_dependents": 0,
+        "eligibility_group": 1
+      },
+      "decision": {
+        "application_id": "APP-demo-004",
+        "decided_at": "2026-06-05T20:59:20.164041Z",
+        "outcome": "approve",
+        "model_score": 845,
+        "model_prob_default": 0.009574024938046932,
+        "model_version": "credence-dp-fedavg-v1",
+        "policy_rules_evaluated": [
+          {
+            "rule_id": "min_age",
+            "description": "Legal age of majority required for binding credit contract.",
+            "passed": true,
+            "value": 26.0,
+            "threshold": 18.0
+          },
+          {
+            "rule_id": "min_income",
+            "description": "Minimum monthly income to qualify for any unsecured credit product.",
+            "passed": true,
+            "value": 2200.0,
+            "threshold": 1500.0
+          },
+          {
+            "rule_id": "max_dti",
+            "description": "Maximum debt-to-income ratio (50%) per credit policy.",
+            "passed": true,
+            "value": 0.49,
+            "threshold": 0.5
+          },
+          {
+            "rule_id": "recent_severe_delinquency",
+            "description": "No more than two 90-day-plus delinquencies on file.",
+            "passed": true,
+            "value": 1.0,
+            "threshold": 2.0
+          },
+          {
+            "rule_id": "loan_size_ceiling",
+            "description": "Requested principal may not exceed 24x monthly income.",
+            "passed": true,
+            "value": 6000.0,
+            "threshold": 52800.0
+          }
+        ],
+        "offer": {
+          "apr": 0.0699,
+          "monthly_payment": 268.61,
+          "total_repayment": 6446.6,
+          "pricing_tier": "super_prime"
+        },
+        "notice": null
+      },
+      "loan": {
+        "loan_id": "LN-608f8170d9",
+        "application_id": "APP-demo-004",
+        "borrower_id": "B-004",
+        "principal": 6000.0,
+        "apr": 0.0699,
+        "term_months": 24,
+        "monthly_payment": 268.61,
+        "pricing_tier": "super_prime",
+        "state": "60dpd",
+        "months_paid": 0,
+        "missed_payments_in_row": 2,
+        "balance_remaining": 6000.0,
+        "originated_at": "2026-06-05T20:59:20+00:00",
+        "history": [
+          {
+            "at": "2026-06-05T20:59:20+00:00",
+            "event": "missed_payment",
+            "new_state": "30dpd",
+            "balance_remaining": 6000.0
+          },
+          {
+            "at": "2026-06-05T20:59:20+00:00",
+            "event": "missed_payment",
+            "new_state": "60dpd",
+            "balance_remaining": 6000.0
+          }
+        ]
+      }
+    },
+    {
+      "narrative": "DTI above policy ceiling \u2014 model passes, policy denies",
+      "application": {
+        "application_id": "APP-demo-005",
+        "requested_amount": 18000,
+        "requested_term_months": 48,
+        "revolving_utilization": 0.55,
+        "age": 35,
+        "num_late_30_59": 1,
+        "debt_ratio": 0.62,
+        "monthly_income": 3300,
+        "num_open_credit_lines": 8,
+        "num_late_90": 0,
+        "num_dependents": 2,
+        "eligibility_group": 0
+      },
+      "decision": {
+        "application_id": "APP-demo-005",
+        "decided_at": "2026-06-05T20:59:20.174271Z",
+        "outcome": "deny",
+        "model_score": 834,
+        "model_prob_default": 0.029810519888997078,
+        "model_version": "credence-dp-fedavg-v1",
+        "policy_rules_evaluated": [
+          {
+            "rule_id": "min_age",
+            "description": "Legal age of majority required for binding credit contract.",
+            "passed": true,
+            "value": 35.0,
+            "threshold": 18.0
+          },
+          {
+            "rule_id": "min_income",
+            "description": "Minimum monthly income to qualify for any unsecured credit product.",
+            "passed": true,
+            "value": 3300.0,
+            "threshold": 1500.0
+          },
+          {
+            "rule_id": "max_dti",
+            "description": "Maximum debt-to-income ratio (50%) per credit policy.",
+            "passed": false,
+            "value": 0.62,
+            "threshold": 0.5
+          },
+          {
+            "rule_id": "recent_severe_delinquency",
+            "description": "No more than two 90-day-plus delinquencies on file.",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 2.0
+          },
+          {
+            "rule_id": "loan_size_ceiling",
+            "description": "Requested principal may not exceed 24x monthly income.",
+            "passed": true,
+            "value": 18000.0,
+            "threshold": 79200.0
+          }
+        ],
+        "offer": null,
+        "notice": {
+          "notice_id": "AAN-50c2a272e647",
+          "issued_at": "2026-06-05T20:59:20.174271Z",
+          "application_id": "APP-demo-005",
+          "primary_reason_codes": [
+            {
+              "feature": "num_late_30_59",
+              "raw_value": 1.0,
+              "contribution": 0.11197178065776825,
+              "reason_code": "delinquent_past_due_accounts",
+              "reason_description": "Number of accounts 30 to 59 days past due is too high"
+            },
+            {
+              "feature": "monthly_income",
+              "raw_value": 3300.0,
+              "contribution": 0.0003730816824827343,
+              "reason_code": "income_insufficient_for_amount_requested",
+              "reason_description": "Income is insufficient for the credit amount requested"
+            }
+          ],
+          "fired_policy_rules": [
+            {
+              "rule_id": "max_dti",
+              "description": "Maximum debt-to-income ratio (50%) per credit policy.",
+              "passed": false,
+              "value": 0.62,
+              "threshold": 0.5
+            }
+          ],
+          "credit_score_disclosure": {
+            "model": "credence-dp-fedavg-v1",
+            "score": 834,
+            "score_range_lo": 300,
+            "score_range_hi": 850,
+            "source": "in-house federated DP-trained model (synthetic data)",
+            "date": "2026-06-05T20:59:20+00:00"
+          },
+          "consumer_reporting_agency": null
+        }
+      },
+      "loan": null
+    },
+    {
+      "narrative": "Multiple 90-day delinquencies + oversize ask \u2014 multi-rule policy denial",
+      "application": {
+        "application_id": "APP-demo-006",
+        "requested_amount": 45000,
+        "requested_term_months": 60,
+        "revolving_utilization": 1.3,
+        "age": 33,
+        "num_late_30_59": 4,
+        "debt_ratio": 0.71,
+        "monthly_income": 1400,
+        "num_open_credit_lines": 11,
+        "num_late_90": 3,
+        "num_dependents": 3,
+        "eligibility_group": 1
+      },
+      "decision": {
+        "application_id": "APP-demo-006",
+        "decided_at": "2026-06-05T20:59:20.178806Z",
+        "outcome": "deny",
+        "model_score": 837,
+        "model_prob_default": 0.02414713054895401,
+        "model_version": "credence-dp-fedavg-v1",
+        "policy_rules_evaluated": [
+          {
+            "rule_id": "min_age",
+            "description": "Legal age of majority required for binding credit contract.",
+            "passed": true,
+            "value": 33.0,
+            "threshold": 18.0
+          },
+          {
+            "rule_id": "min_income",
+            "description": "Minimum monthly income to qualify for any unsecured credit product.",
+            "passed": false,
+            "value": 1400.0,
+            "threshold": 1500.0
+          },
+          {
+            "rule_id": "max_dti",
+            "description": "Maximum debt-to-income ratio (50%) per credit policy.",
+            "passed": false,
+            "value": 0.71,
+            "threshold": 0.5
+          },
+          {
+            "rule_id": "recent_severe_delinquency",
+            "description": "No more than two 90-day-plus delinquencies on file.",
+            "passed": false,
+            "value": 3.0,
+            "threshold": 2.0
+          },
+          {
+            "rule_id": "loan_size_ceiling",
+            "description": "Requested principal may not exceed 24x monthly income.",
+            "passed": false,
+            "value": 45000.0,
+            "threshold": 33600.0
+          }
+        ],
+        "offer": null,
+        "notice": {
+          "notice_id": "AAN-a1d65607cba7",
+          "issued_at": "2026-06-05T20:59:20.178806Z",
+          "application_id": "APP-demo-006",
+          "primary_reason_codes": [
+            {
+              "feature": "num_late_30_59",
+              "raw_value": 4.0,
+              "contribution": 0.0023460988886654377,
+              "reason_code": "delinquent_past_due_accounts",
+              "reason_description": "Number of accounts 30 to 59 days past due is too high"
+            },
+            {
+              "feature": "num_dependents",
+              "raw_value": 3.0,
+              "contribution": 0.0004372518160380423,
+              "reason_code": "household_obligations_too_high",
+              "reason_description": "Household obligations relative to income are too high"
+            },
+            {
+              "feature": "num_late_90",
+              "raw_value": 3.0,
+              "contribution": 0.00014486924919765443,
+              "reason_code": "serious_delinquency_on_file",
+              "reason_description": "Number of 90-day-plus delinquencies on file"
+            }
+          ],
+          "fired_policy_rules": [
+            {
+              "rule_id": "min_income",
+              "description": "Minimum monthly income to qualify for any unsecured credit product.",
+              "passed": false,
+              "value": 1400.0,
+              "threshold": 1500.0
+            },
+            {
+              "rule_id": "max_dti",
+              "description": "Maximum debt-to-income ratio (50%) per credit policy.",
+              "passed": false,
+              "value": 0.71,
+              "threshold": 0.5
+            },
+            {
+              "rule_id": "recent_severe_delinquency",
+              "description": "No more than two 90-day-plus delinquencies on file.",
+              "passed": false,
+              "value": 3.0,
+              "threshold": 2.0
+            },
+            {
+              "rule_id": "loan_size_ceiling",
+              "description": "Requested principal may not exceed 24x monthly income.",
+              "passed": false,
+              "value": 45000.0,
+              "threshold": 33600.0
+            }
+          ],
+          "credit_score_disclosure": {
+            "model": "credence-dp-fedavg-v1",
+            "score": 837,
+            "score_range_lo": 300,
+            "score_range_hi": 850,
+            "source": "in-house federated DP-trained model (synthetic data)",
+            "date": "2026-06-05T20:59:20+00:00"
+          },
+          "consumer_reporting_agency": null
+        }
+      },
+      "loan": null
+    }
+  ],
+  "metrics": {
+    "decisions": {
+      "total": 8,
+      "approve": 5,
+      "deny": 3,
+      "approval_rate": 0.625
+    },
+    "pricing": {
+      "n_offers": 5,
+      "apr_mean": 0.0699,
+      "tier_distribution": {
+        "super_prime": 5
+      }
+    },
+    "denial_reasons": {
+      "delinquent_past_due_accounts": 3,
+      "policy:max_dti": 3,
+      "serious_delinquency_on_file": 2,
+      "policy:min_income": 2,
+      "policy:recent_severe_delinquency": 2,
+      "policy:loan_size_ceiling": 2,
+      "too_many_open_credit_lines": 1,
+      "income_insufficient_for_amount_requested": 1,
+      "household_obligations_too_high": 1
+    },
+    "portfolio": {
+      "n_loans": 6,
+      "state_distribution": {
+        "current": 4,
+        "30dpd": 1,
+        "60dpd": 1
+      }
+    },
+    "model_version": "credence-dp-fedavg-v1",
+    "as_of": "2026-06-05T20:59:20+00:00"
+  }
+}
