@@ -112,16 +112,16 @@ export default function ProductPage() {
         {/* ----- Live demo ----- */}
         <section id="try" className="scroll-mt-32">
           <SectionHeader roman="II" title="Try it">
-            Submit a real application; watch the live service decide.
+            Submit a real application; watch the model decide, in-browser.
           </SectionHeader>
           <p className="max-w-prose text-ink-2 text-[17px] leading-relaxed mb-14">
-            The form below posts to{" "}
-            <span className="font-mono text-[14px]">POST /applications</span>{" "}
-            on the running underwriting service and renders the decision
-            object as it comes back. Pick a preset to pre-fill, or edit any
-            field; submit, and the model scores the borrower, the policy
-            engine evaluates its rules, and you get either an APR offer or a
-            structured FCRA-shaped adverse-action notice with reason codes.
+            The same MLP and underwriting pipeline that the Python service
+            runs is shipped as a 29&nbsp;KB JSON of weights plus a small
+            TypeScript port of the policy engine, pricing table, and notice
+            generator. Inference happens in your browser, with no backend.
+            Pick a preset to pre-fill, or edit any field; submit, and you
+            get either an APR offer or a structured FCRA-shaped
+            adverse-action notice with reason codes.
           </p>
           <LiveApplicationForm scenarios={scenarios.scenarios} />
         </section>

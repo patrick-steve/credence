@@ -1,10 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Decision, Scenario } from "@/lib/underwriting";
-
-const UNDERWRITING_BASE =
-  process.env.NEXT_PUBLIC_UNDERWRITING_URL ?? "http://127.0.0.1:8080";
+import type { Application, Decision, Scenario } from "@/lib/underwriting";
+import { decide } from "@/lib/underwriting-logic";
 
 type FormState = {
   requested_amount: number;
@@ -52,7 +50,7 @@ const FIELD_GROUPS: { title: string; fields: (keyof FormState)[] }[] = [
   },
 ];
 
-const FIELD_META: Record<keyof FormState, { label: string; step: number; min: number; max: number; format?: (n: number) => string }> = {
+const FIELD_META: Record<keyof FormState, { label: string; step: number; min: number; max: number }> = {
   requested_amount:        { label: "Amount requested ($)", step: 100, min: 100, max: 100_000 },
   requested_term_months:   { label: "Term (months)",         step: 1, min: 6, max: 120 },
   revolving_utilization:   { label: "Revolving utilization", step: 0.01, min: 0, max: 2.0 },
@@ -65,25 +63,28 @@ const FIELD_META: Record<keyof FormState, { label: string; step: number; min: nu
   num_dependents:          { label: "Dependents",            step: 1, min: 0, max: 12 },
 };
 
-type ServiceState = "checking" | "online" | "offline";
+type ModelState = "loading" | "ready" | "error";
 
 export function LiveApplicationForm({ scenarios }: { scenarios: Scenario[] }) {
   const [form, setForm] = useState<FormState>(DEFAULT_FORM);
   const [decision, setDecision] = useState<Decision | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [serviceState, setServiceState] = useState<ServiceState>("checking");
+  const [modelState, setModelState] = useState<ModelState>("loading");
 
-  // Health check on mount
   useEffect(() => {
+    // Warm the model cache so the first submit isn't slow.
     let cancelled = false;
-    fetch(`${UNDERWRITING_BASE}/health`)
-      .then((r) => r.json())
-      .then((d) => {
-        if (!cancelled) setServiceState(d.status === "ok" ? "online" : "offline");
+    fetch("/credit_model.json", { cache: "force-cache" })
+      .then((r) => {
+        if (!r.ok) throw new Error(`HTTP ${r.status}`);
+        return r.json();
+      })
+      .then(() => {
+        if (!cancelled) setModelState("ready");
       })
       .catch(() => {
-        if (!cancelled) setServiceState("offline");
+        if (!cancelled) setModelState("error");
       });
     return () => {
       cancelled = true;
@@ -110,23 +111,14 @@ export function LiveApplicationForm({ scenarios }: { scenarios: Scenario[] }) {
   };
 
   const submit = async () => {
-    if (serviceState !== "online") return;
+    if (modelState !== "ready") return;
     setSubmitting(true);
     setError(null);
     setDecision(null);
     try {
       const application_id = `APP-live-${Date.now()}`;
-      const body = { application_id, ...form };
-      const r = await fetch(`${UNDERWRITING_BASE}/applications`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(body),
-      });
-      if (!r.ok) {
-        const text = await r.text();
-        throw new Error(`HTTP ${r.status}: ${text}`);
-      }
-      const d = (await r.json()) as Decision;
+      const app: Application = { application_id, ...form };
+      const d = await decide(app);
       setDecision(d);
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
@@ -140,9 +132,9 @@ export function LiveApplicationForm({ scenarios }: { scenarios: Scenario[] }) {
       {/* Left: form */}
       <div>
         <div className="flex items-center gap-x-3 mb-6">
-          <ServiceIndicator state={serviceState} />
+          <ModelIndicator state={modelState} />
           <span className="font-mono text-[13px] text-ink-faint">
-            {UNDERWRITING_BASE}
+            inference runs in your browser · no backend
           </span>
         </div>
 
@@ -195,27 +187,21 @@ export function LiveApplicationForm({ scenarios }: { scenarios: Scenario[] }) {
 
         <button
           onClick={submit}
-          disabled={submitting || serviceState !== "online"}
+          disabled={submitting || modelState !== "ready"}
           className={
             "font-display text-[17px] border px-6 py-3 transition-colors mt-2 " +
-            (serviceState === "online"
+            (modelState === "ready"
               ? "text-ink border-ink hover:bg-ink hover:text-paper"
               : "text-ink-faint border-rule-soft cursor-not-allowed")
           }
         >
-          {submitting ? "Submitting…" : "Submit application →"}
+          {submitting ? "Deciding…" : "Submit application →"}
         </button>
 
-        {serviceState === "offline" && (
+        {modelState === "error" && (
           <p className="mt-6 max-w-prose font-serif italic text-[13.5px] text-ink-faint leading-relaxed">
-            The underwriting service isn&rsquo;t reachable at{" "}
-            <span className="font-mono not-italic">{UNDERWRITING_BASE}</span>.
-            Start it locally with{" "}
-            <span className="font-mono not-italic">
-              uvicorn underwriting.app:app --port 8080
-            </span>
-            , then reload this page. The pre-computed scenarios below render
-            without needing the service running.
+            The model failed to load. The pre-computed scenarios below
+            still render correctly.
           </p>
         )}
       </div>
@@ -225,10 +211,10 @@ export function LiveApplicationForm({ scenarios }: { scenarios: Scenario[] }) {
         <div className="roman font-display mb-6">live decision</div>
         {!decision && !error && (
           <p className="font-serif italic text-[15px] text-ink-faint max-w-prose leading-relaxed">
-            The decision returned by the live service will render here&nbsp;—
-            a credit score, the policy rules evaluated, and either an APR
-            offer with monthly payment or an FCRA-shaped adverse-action
-            notice with feature-level reason codes.
+            The decision will render here&nbsp;— a credit score, the policy
+            rules evaluated, and either an APR offer with monthly payment
+            or an FCRA-shaped adverse-action notice with feature-level
+            reason codes.
           </p>
         )}
         {error && (
@@ -240,14 +226,14 @@ export function LiveApplicationForm({ scenarios }: { scenarios: Scenario[] }) {
   );
 }
 
-function ServiceIndicator({ state }: { state: ServiceState }) {
+function ModelIndicator({ state }: { state: ModelState }) {
   const color =
-    state === "online" ? "oklch(0.6 0.12 145)" :
-    state === "offline" ? "oklch(0.55 0.140 50)" :
+    state === "ready" ? "oklch(0.6 0.12 145)" :
+    state === "error" ? "oklch(0.55 0.140 50)" :
     "oklch(0.62 0.010 75)";
   const label =
-    state === "online" ? "service online" :
-    state === "offline" ? "service offline" : "checking…";
+    state === "ready" ? "model loaded" :
+    state === "error" ? "model error" : "loading model…";
   return (
     <span className="inline-flex items-center gap-x-2">
       <span
